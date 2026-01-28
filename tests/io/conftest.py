@@ -158,7 +158,8 @@ def dummy_csv_contents():
         start = "2020-06-06 12:00:00.000"
         tdelta = repeat(pd.to_timedelta(arange(0, hours * 3600), unit="s"), int(fs))
 
-        df["_datetime_"] = pd.to_datetime(start) + tdelta
+        # Use astype to ensure consistent datetime64[ns] resolution for pandas 3.0+
+        df["_datetime_"] = (pd.to_datetime(start) + tdelta).astype("datetime64[ns]")
 
         # drop a chunk of data out
         if drop:

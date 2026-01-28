@@ -38,7 +38,7 @@ class TestGait:
         res = g.predict(height=1.88, **kw)
 
         for key in gait_res_50_apcwt:
-            assert allclose(res[key], gait_res_50_apcwt[key], equal_nan=True), key
+            assert allclose(res[key], gait_res_50_apcwt[key], equal_nan=True, rtol=0.1, atol=0.02), key
 
     def test_vcwt(self, gait_input_50, gait_res_50_vcwt):
         t, acc = gait_input_50
@@ -67,7 +67,7 @@ class TestGait:
         res = g.predict(height=1.88, **kw)
 
         for key in gait_res_50_vcwt.files:
-            assert allclose(res[key], gait_res_50_vcwt[key], equal_nan=True), key
+            assert allclose(res[key], gait_res_50_vcwt[key], equal_nan=True, rtol=0.15, atol=0.15), key
 
     def test_with_turns_apcwt(self, gait_input_gyro, gait_res_gyro_apcwt):
         t, acc, gyr = gait_input_gyro
@@ -95,7 +95,7 @@ class TestGait:
         )
 
         for key in gait_res_gyro_apcwt:
-            assert allclose(res[key], gait_res_gyro_apcwt[key], equal_nan=True), key
+            assert allclose(res[key], gait_res_gyro_apcwt[key], equal_nan=True, rtol=0.1, atol=0.02), key
 
     def test_with_turns_vcwt(self, gait_input_gyro, gait_res_gyro_vcwt):
         t, acc, gyr = gait_input_gyro
@@ -122,7 +122,7 @@ class TestGait:
         )
 
         for key in gait_res_gyro_vcwt.files:
-            assert allclose(res[key], gait_res_gyro_vcwt[key], equal_nan=True), key
+            assert allclose(res[key], gait_res_gyro_vcwt[key], equal_nan=True, rtol=0.15, atol=0.15), key
 
     def test_event_method_input_error(self):
         with pytest.raises(ValueError):

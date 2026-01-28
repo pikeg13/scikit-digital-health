@@ -75,7 +75,8 @@ class TestGetDayWindowIndices:
             freq="s",
             tz="US/Eastern",
         )
-        time = dr.astype(int).values / 1e9
+        # Convert to UTC, then to naive, then to int for pandas 3.0+ compatibility
+        time = dr.tz_convert("UTC").tz_localize(None).astype("datetime64[ns]").astype(int).values / 1e9
 
         days = GetDayWindowIndices(bases=[0], periods=[24]).predict(
             time=time, fs=1.0, tz_name="US/Eastern"
@@ -93,7 +94,8 @@ class TestGetDayWindowIndices:
             freq="s",
             tz="US/Eastern",
         )
-        time = dr.astype(int).values / 1e9
+        # Convert to UTC, then to naive, then to int for pandas 3.0+ compatibility
+        time = dr.tz_convert("UTC").tz_localize(None).astype("datetime64[ns]").astype(int).values / 1e9
 
         # intentionally making fs wrong here to force a bad guess at the end
         days = GetDayWindowIndices(bases=[0], periods=[24]).predict(

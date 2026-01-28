@@ -33,8 +33,8 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Programming Language :: Fortran",
     "Programming Language :: C",
     "Intended Audience :: Science/Research",
@@ -45,7 +45,7 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
 ]
 
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.25.0",
     "scipy>=1.12.0",

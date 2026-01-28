@@ -346,9 +346,11 @@ class ReadCSV(BaseIO):
         # raw, fs = self.handle_timestamp_inconsistency(raw, fill_values)
 
         # get the time values and convert to seconds
+        # Use astype('datetime64[ns]') first to ensure nanosecond resolution
+        # This handles pandas 3.0+ which uses datetime64[us] by default
         time = (
-            raw[self.time_col_name].astype(int).values / 1e9
-        )  # int gives ns, convert to s
+            raw[self.time_col_name].astype("datetime64[ns]").astype(int).values / 1e9
+        )  # convert to ns, then int, then to seconds
 
         data = {}
         # grab the data we expect
@@ -383,7 +385,7 @@ class ReadCSV(BaseIO):
         # convert accel data
         for k, conv_factor in self.raw_conversions.items():
             try:
-                results[k] /= conv_factor
+                results[k] = results[k] / conv_factor
             except KeyError:
                 continue
 
